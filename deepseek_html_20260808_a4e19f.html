@@ -1,0 +1,160 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.5">
+    <title>Social Power · Solar Investment</title>
+    <!-- Font Awesome -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css">
+    <!-- Google Fonts -->
+    <link href="https://fonts.googleapis.com/css2?family=Inter:opsz@14..32&display=swap" rel="stylesheet">
+    <!-- QRCode.js Library for real QR generation -->
+    <script src="https://cdn.jsdelivr.net/npm/qrcodejs@1.0.0/qrcode.min.js"></script>
+    <!-- Custom CSS -->
+    <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+    <!-- ============================================================ -->
+    <!-- LOGIN MODAL -->
+    <!-- ============================================================ -->
+    <div class="login-modal" id="loginModal">
+        <div class="login-container">
+            <div class="login-header">
+                <i class="fas fa-sun" style="font-size: 2.5rem; color: #f5b342;"></i>
+                <h2>Social Power</h2>
+                <p>Login to start investing in solar energy</p>
+            </div>
+            <form id="loginForm">
+                <div class="input-group">
+                    <i class="fas fa-envelope"></i>
+                    <input type="email" id="loginEmail" placeholder="Email address" required value="demo@socialpower.com">
+                </div>
+                <div class="input-group">
+                    <i class="fas fa-lock"></i>
+                    <input type="password" id="loginPassword" placeholder="Password" required value="password123">
+                </div>
+                <div class="login-options">
+                    <label>
+                        <input type="checkbox" id="rememberMe" checked> Remember me
+                    </label>
+                    <a href="#" onclick="alert('Reset link sent to your email'); return false;">Forgot password?</a>
+                </div>
+                <button type="submit" class="login-btn">
+                    <i class="fas fa-sign-in-alt"></i> Login
+                </button>
+                <div class="register-link">
+                    Don't have an account? <a href="#" onclick="showRegister(); return false;">Register</a>
+                </div>
+            </form>
+            <div class="demo-credentials">
+                <p><i class="fas fa-info-circle"></i> Demo: demo@socialpower.com / password123</p>
+            </div>
+        </div>
+    </div>
+
+    <!-- ============================================================ -->
+    <!-- REGISTER MODAL -->
+    <!-- ============================================================ -->
+    <div class="register-modal" id="registerModal" style="display: none;">
+        <div class="register-container">
+            <div class="register-header">
+                <i class="fas fa-user-plus" style="font-size: 2.5rem; color: #f5b342;"></i>
+                <h2>Create Account</h2>
+                <p>Join Social Power and start earning</p>
+            </div>
+            <form id="registerForm">
+                <div class="input-group">
+                    <i class="fas fa-user"></i>
+                    <input type="text" id="regFullName" placeholder="Full Name" required>
+                </div>
+                <div class="input-group">
+                    <i class="fas fa-envelope"></i>
+                    <input type="email" id="regEmail" placeholder="Email address" required>
+                </div>
+                <div class="input-group">
+                    <i class="fas fa-phone"></i>
+                    <input type="tel" id="regPhone" placeholder="Phone number" required>
+                </div>
+                <div class="input-group">
+                    <i class="fas fa-lock"></i>
+                    <input type="password" id="regPassword" placeholder="Password (min 6 characters)" required minlength="6">
+                </div>
+                <div class="input-group">
+                    <i class="fas fa-check-circle"></i>
+                    <input type="password" id="regConfirmPassword" placeholder="Confirm password" required>
+                </div>
+                <button type="submit" class="register-btn">
+                    <i class="fas fa-user-plus"></i> Register
+                </button>
+                <div class="login-link">
+                    Already have an account? <a href="#" onclick="showLogin(); return false;">Login</a>
+                </div>
+            </form>
+        </div>
+    </div>
+
+    <!-- ============================================================ -->
+    <!-- MAIN APP (Hidden until login) -->
+    <!-- ============================================================ -->
+    <div class="app-wrapper" id="mainApp" style="display: none;">
+        <!-- Header -->
+        <div class="brand">
+            <i class="fas fa-sun"></i>
+            <h1>Social Power</h1>
+            <span><i class="fas fa-leaf"></i> solar</span>
+            <div class="user-profile" id="userProfile">
+                <i class="fas fa-user-circle"></i>
+                <span id="userNameDisplay">User</span>
+                <button onclick="logout()" class="logout-btn">
+                    <i class="fas fa-sign-out-alt"></i>
+                </button>
+            </div>
+        </div>
+        <div class="subhead">
+            <i class="fas fa-bolt"></i> Invest in Solar Energy · Great returns in 15 days
+        </div>
+
+        <!-- Product Grid -->
+        <div class="product-grid" id="productGrid"></div>
+
+        <!-- Dashboard: QR + Portfolio -->
+        <div class="dashboard">
+            <!-- QR Section -->
+            <div class="qr-payment">
+                <h3><i class="fas fa-qrcode" style="margin-right: 10px;"></i>Payment QR</h3>
+                <div class="qr-placeholder" id="qrDisplay">
+                    <div id="qrcode" style="display: inline-block;"></div>
+                    <div style="margin-top: 10px; font-size: 0.85rem; color: #3d6b3d;">
+                        <i class="fas fa-info-circle"></i> Scan to pay
+                    </div>
+                </div>
+                <div class="scan-note">
+                    <i class="fas fa-phone-alt"></i> UPI: socialpower@upi
+                </div>
+                <div class="payment-status" id="paymentStatus">
+                    <i class="fas fa-check-circle"></i> Click any product · QR generated
+                </div>
+                <div style="margin-top: 10px; font-size:0.85rem; color:#2c5a2c;">
+                    <i class="fas fa-info-circle"></i> Click on any product, real QR will generate
+                </div>
+            </div>
+
+            <!-- Portfolio Section -->
+            <div class="portfolio-box">
+                <h3><i class="fas fa-wallet" style="margin-right: 10px;"></i>My Portfolio</h3>
+                <div id="portfolioList">
+                    <div class="empty-portfolio"><i class="fas fa-sun" style="margin-right: 6px;"></i> No investments yet</div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Footer -->
+        <div class="footer-note">
+            <i class="fas fa-shield-alt"></i> Minimum ₹1200 · 15 days · Return guaranteed 
+        </div>
+    </div>
+
+    <!-- Custom JavaScript -->
+    <script src="script.js"></script>
+</body>
+</html>

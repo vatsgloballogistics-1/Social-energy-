@@ -1,0 +1,447 @@
+<!DOCTYPE html>
+<html lang="hi">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.5">
+    <title>Social Power · Solar Investment</title>
+    <!-- Font Awesome & Google Fonts -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:opsz@14..32&display=swap" rel="stylesheet">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Inter', system-ui, -apple-system, sans-serif;
+        }
+        body {
+            background: #f5f8f0;
+            color: #1e2a1e;
+            padding: 20px;
+            min-height: 100vh;
+            display: flex;
+            justify-content: center;
+        }
+        .app-wrapper {
+            max-width: 1200px;
+            width: 100%;
+            background: white;
+            border-radius: 40px 40px 30px 30px;
+            box-shadow: 0 25px 50px -10px rgba(0,30,10,0.2);
+            padding: 25px 20px 40px;
+            transition: 0.2s;
+        }
+        .brand {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            margin-bottom: 10px;
+            flex-wrap: wrap;
+        }
+        .brand i {
+            font-size: 2.4rem;
+            color: #f5b342;
+            filter: drop-shadow(0 4px 6px rgba(245, 179, 66, 0.3));
+        }
+        .brand h1 {
+            font-size: 2rem;
+            font-weight: 700;
+            letter-spacing: -0.5px;
+            background: linear-gradient(145deg, #1e4a2b, #2f6b3a);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+        }
+        .brand span {
+            font-size: 0.9rem;
+            background: #d9e8d0;
+            padding: 4px 16px;
+            border-radius: 40px;
+            color: #1d4a1d;
+            font-weight: 500;
+            margin-left: auto;
+        }
+        .subhead {
+            color: #3d5a3d;
+            border-left: 4px solid #f5b342;
+            padding-left: 16px;
+            margin: 5px 0 25px 0;
+            font-weight: 400;
+            font-size: 1.1rem;
+        }
+        .subhead i {
+            color: #f5b342;
+            margin-right: 8px;
+        }
+        .product-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(250px, 1fr));
+            gap: 20px;
+            margin: 30px 0 25px;
+        }
+        .product-card {
+            background: #fafff8;
+            border-radius: 28px;
+            padding: 20px 16px 18px;
+            box-shadow: 0 6px 18px rgba(0,30,0,0.04);
+            border: 1px solid #e2efda;
+            transition: all 0.15s ease;
+            cursor: pointer;
+            display: flex;
+            flex-direction: column;
+        }
+        .product-card:hover {
+            transform: translateY(-5px);
+            border-color: #b8d9ac;
+            box-shadow: 0 16px 30px -8px rgba(60, 110, 50, 0.15);
+            background: white;
+        }
+        .product-card .plan-icon {
+            font-size: 2rem;
+            color: #3c7844;
+            margin-bottom: 6px;
+        }
+        .product-card .plan-title {
+            font-weight: 700;
+            font-size: 1.2rem;
+            color: #1b3a1b;
+        }
+        .product-card .plan-detail {
+            font-size: 0.9rem;
+            color: #2f542f;
+            margin: 6px 0 4px;
+            display: flex;
+            flex-wrap: wrap;
+            gap: 6px;
+        }
+        .product-card .plan-detail i {
+            color: #f5b342;
+            width: 18px;
+        }
+        .product-card .return-badge {
+            background: #1d4a1d;
+            color: white;
+            padding: 6px 12px;
+            border-radius: 60px;
+            font-size: 0.8rem;
+            font-weight: 600;
+            margin-top: 10px;
+            align-self: flex-start;
+            letter-spacing: 0.3px;
+        }
+        .product-card .amount {
+            font-size: 1.5rem;
+            font-weight: 700;
+            color: #0f3a0f;
+            margin: 8px 0 2px;
+        }
+        .product-card .return-amount {
+            font-weight: 600;
+            color: #2a6b2a;
+            background: #e6f3e0;
+            padding: 4px 12px;
+            border-radius: 60px;
+            display: inline-block;
+            font-size: 0.9rem;
+            margin-top: 5px;
+        }
+        .dashboard {
+            display: flex;
+            flex-direction: row;
+            flex-wrap: wrap;
+            gap: 25px;
+            margin: 35px 0 15px;
+            background: #f4fcf0;
+            border-radius: 36px;
+            padding: 25px 20px;
+            border: 1px solid #d6e8ce;
+        }
+        .qr-payment {
+            flex: 1 1 280px;
+            background: white;
+            border-radius: 28px;
+            padding: 20px;
+            box-shadow: 0 6px 14px rgba(0,20,0,0.02);
+            text-align: center;
+        }
+        .qr-payment h3 {
+            font-size: 1.2rem;
+            margin-bottom: 16px;
+            color: #153015;
+        }
+        .qr-placeholder {
+            background: #f0f7ec;
+            border-radius: 24px;
+            padding: 16px;
+            display: inline-block;
+            border: 2px dashed #92b886;
+        }
+        .qr-placeholder i {
+            font-size: 6rem;
+            color: #1f5a1f;
+            opacity: 0.8;
+        }
+        .qr-code-img {
+            max-width: 180px;
+            background: white;
+            padding: 10px;
+            border-radius: 20px;
+            box-shadow: 0 6px 12px rgba(0,0,0,0.04);
+        }
+        .qr-payment .scan-note {
+            background: #eef9e9;
+            padding: 12px;
+            border-radius: 40px;
+            margin: 18px 0 6px;
+            font-weight: 500;
+            color: #1f4a1f;
+        }
+        .payment-status {
+            background: #dff0d8;
+            padding: 8px 16px;
+            border-radius: 40px;
+            display: inline-block;
+            margin-top: 6px;
+            font-size: 0.9rem;
+        }
+        .portfolio-box {
+            flex: 2 1 400px;
+            background: white;
+            border-radius: 28px;
+            padding: 16px 20px 20px;
+            box-shadow: 0 6px 14px rgba(0,20,0,0.02);
+        }
+        .portfolio-box h3 {
+            font-size: 1.2rem;
+            border-bottom: 2px solid #d6e8ce;
+            padding-bottom: 12px;
+            margin-bottom: 16px;
+            color: #153015;
+        }
+        .portfolio-item {
+            display: flex;
+            justify-content: space-between;
+            padding: 10px 4px;
+            border-bottom: 1px solid #e6f0e0;
+            font-size: 0.95rem;
+            flex-wrap: wrap;
+            gap: 4px 8px;
+        }
+        .portfolio-item:last-child {
+            border-bottom: none;
+        }
+        .portfolio-item .date {
+            color: #3d6b3d;
+            font-weight: 400;
+        }
+        .portfolio-item .p-amount {
+            font-weight: 600;
+            color: #1b4a1b;
+        }
+        .empty-portfolio {
+            color: #617a61;
+            font-style: italic;
+            padding: 18px 0;
+            text-align: center;
+        }
+        .footer-note {
+            text-align: center;
+            margin-top: 25px;
+            font-size: 0.9rem;
+            color: #4a6a4a;
+            border-top: 1px solid #dce8d4;
+            padding-top: 20px;
+        }
+        .footer-note i {
+            color: #f5b342;
+        }
+        @media (max-width: 600px) {
+            .brand h1 { font-size: 1.6rem; }
+            .product-grid { grid-template-columns: 1fr 1fr; }
+        }
+        @media (max-width: 450px) {
+            .product-grid { grid-template-columns: 1fr; }
+        }
+    </style>
+</head>
+<body>
+<div class="app-wrapper">
+    <!-- header -->
+    <div class="brand">
+        <i class="fas fa-sun"></i>
+        <h1>Social Power</h1>
+        <span><i class="fas fa-leaf"></i> solar</span>
+    </div>
+    <div class="subhead">
+        <i class="fas fa-bolt"></i> सोलर एनर्जी में निवेश · 15 दिनों में शानदार रिटर्न
+    </div>
+
+    <!-- product grid -->
+    <div class="product-grid" id="productGrid"></div>
+
+    <!-- QR + portfolio -->
+    <div class="dashboard">
+        <div class="qr-payment">
+            <h3><i class="fas fa-qrcode" style="margin-right: 10px;"></i>पेमेंट QR</h3>
+            <div class="qr-placeholder" id="qrDisplay">
+                <i class="fas fa-qrcode"></i>
+                <img src="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='200' height='200' viewBox='0 0 200 200'%3E%3Crect width='200' height='200' fill='%23f0f7ec'/%3E%3Crect x='20' y='20' width='60' height='60' fill='%231f5a1f'/%3E%3Crect x='100' y='20' width='60' height='60' fill='%231f5a1f'/%3E%3Crect x='20' y='100' width='60' height='60' fill='%231f5a1f'/%3E%3Crect x='100' y='100' width='60' height='60' fill='%231f5a1f'/%3E%3Crect x='40' y='40' width='20' height='20' fill='%23f0f7ec'/%3E%3Crect x='120' y='40' width='20' height='20' fill='%23f0f7ec'/%3E%3Crect x='40' y='120' width='20' height='20' fill='%23f0f7ec'/%3E%3Crect x='120' y='120' width='20' height='20' fill='%23f0f7ec'/%3E%3C/svg%3E"
+                     alt="QR code" class="qr-code-img" id="qrImage">
+            </div>
+            <div class="scan-note">
+                <i class="fas fa-phone-alt"></i> स्कैन करें · UPI: socialpower@upi
+            </div>
+            <div class="payment-status" id="paymentStatus">
+                <i class="fas fa-check-circle"></i> क्लिक करें · QR कोड सक्रिय
+            </div>
+            <div style="margin-top: 10px; font-size:0.85rem; color:#2c5a2c;">
+                <i class="fas fa-info-circle"></i> किसी भी प्रोडक्ट पर क्लिक करें, QR दिखेगा
+            </div>
+        </div>
+
+        <div class="portfolio-box">
+            <h3><i class="fas fa-wallet" style="margin-right: 10px;"></i>मेरा पोर्टफोलियो</h3>
+            <div id="portfolioList">
+                <div class="empty-portfolio"><i class="fas fa-sun" style="margin-right: 6px;"></i> अभी कोई निवेश नहीं</div>
+            </div>
+        </div>
+    </div>
+    <div class="footer-note">
+        <i class="fas fa-shield-alt"></i> न्यूनतम ₹1200 · 15 दिन · रिटर्न गारंटी 
+    </div>
+</div>
+
+<script>
+    (function() {
+        // ---------- Investment plans (exact values) ----------
+        const plans = [
+            { id: 1, investment: 1200, days: 15, returnAmount: 2475.25, label: 'सोलर स्टार्ट' },
+            { id: 2, investment: 1500, days: 15, returnAmount: 3125.25, label: 'सोलर ग्रो' },
+            { id: 3, investment: 1700, days: 15, returnAmount: 3642.25, label: 'सोलर प्लस' },
+            { id: 4, investment: 2500, days: 15, returnAmount: 5430.29, label: 'सोलर प्रो' },
+            { id: 5, investment: 5000, days: 15, returnAmount: 10740.31, label: 'सोलर मैक्स' },
+            { id: 6, investment: 10000, days: 15, returnAmount: 22042.36, label: 'सोलर एलीट' },
+            { id: 7, investment: 15000, days: 15, returnAmount: 33000.13, label: 'सोलर बिजनेस' },
+            { id: 8, investment: 25000, days: 15, returnAmount: 59432.80, label: 'सोलर कॉर्पोरेट' },
+            { id: 9, investment: 50000, days: 45, returnAmount: 132000, label: 'सोलर इंस्टीट्यूट' }
+        ];
+
+        // ---------- Portfolio (localStorage) ----------
+        let portfolio = [];
+        const PORTFOLIO_KEY = 'socialPower_portfolio';
+
+        function loadPortfolio() {
+            try {
+                const stored = localStorage.getItem(PORTFOLIO_KEY);
+                if (stored) {
+                    portfolio = JSON.parse(stored);
+                    portfolio = portfolio.map(p => ({ ...p, date: p.date || new Date().toLocaleDateString('hi-IN') }));
+                } else {
+                    // default demo entry
+                    portfolio = [
+                        { planId: 1, investment: 1200, returnAmount: 2475.25, date: new Date(Date.now() - 2*24*60*60*1000).toLocaleDateString('hi-IN') }
+                    ];
+                    savePortfolio();
+                }
+            } catch (e) { portfolio = []; }
+            if (portfolio.length === 0) {
+                portfolio.push({ planId: 1, investment: 1200, returnAmount: 2475.25, date: new Date().toLocaleDateString('hi-IN') });
+                savePortfolio();
+            }
+        }
+
+        function savePortfolio() {
+            localStorage.setItem(PORTFOLIO_KEY, JSON.stringify(portfolio));
+        }
+
+        function addInvestment(plan) {
+            const entry = {
+                planId: plan.id,
+                investment: plan.investment,
+                returnAmount: plan.returnAmount,
+                date: new Date().toLocaleDateString('hi-IN', { day:'numeric', month:'short', year:'numeric' })
+            };
+            portfolio.push(entry);
+            savePortfolio();
+            renderPortfolio();
+        }
+
+        // ---------- Render products ----------
+        const grid = document.getElementById('productGrid');
+
+        function renderProducts() {
+            grid.innerHTML = '';
+            plans.forEach(plan => {
+                const card = document.createElement('div');
+                card.className = 'product-card';
+                let icon = 'fa-solar-panel';
+                if (plan.investment >= 25000) icon = 'fa-sun';
+                else if (plan.investment >= 10000) icon = 'fa-bolt';
+                else if (plan.investment >= 5000) icon = 'fa-leaf';
+                
+                card.innerHTML = `
+                    <div class="plan-icon"><i class="fas ${icon}"></i></div>
+                    <div class="plan-title">${plan.label}</div>
+                    <div class="plan-detail"><i class="fas fa-coins"></i> निवेश ₹${plan.investment.toLocaleString()}</div>
+                    <div class="plan-detail"><i class="far fa-calendar-alt"></i> ${plan.days} दिन</div>
+                    <div class="amount">₹${plan.investment.toLocaleString()}</div>
+                    <div class="return-amount"><i class="fas fa-arrow-up"></i> ₹${plan.returnAmount.toFixed(2)}</div>
+                    <div class="return-badge">${plan.days} दिन में ₹${plan.returnAmount.toFixed(2)}</div>
+                    <div style="margin-top: 12px; font-size:0.8rem; color:#3f6a3f;"><i class="fas fa-hand-pointer"></i> क्लिक करें · QR</div>
+                `;
+                // click event -> show QR + add to portfolio
+                card.addEventListener('click', function(e) {
+                    document.getElementById('paymentStatus').innerHTML = `<i class="fas fa-check-circle" style="color:#1f7a1f;"></i> ${plan.label} · ₹${plan.investment}`;
+                    const qrImg = document.getElementById('qrImage');
+                    qrImg.style.border = '3px solid #f5b342';
+                    setTimeout(() => { qrImg.style.border = 'none'; }, 800);
+                    addInvestment(plan);
+                    const statusDiv = document.getElementById('paymentStatus');
+                    statusDiv.style.background = '#c8e6c0';
+                    setTimeout(() => statusDiv.style.background = '#dff0d8', 400);
+                });
+                grid.appendChild(card);
+            });
+        }
+
+        // ---------- Render portfolio ----------
+        function renderPortfolio() {
+            const container = document.getElementById('portfolioList');
+            if (!portfolio || portfolio.length === 0) {
+                container.innerHTML = `<div class="empty-portfolio"><i class="fas fa-sun" style="margin-right: 6px;"></i> अभी कोई निवेश नहीं</div>`;
+                return;
+            }
+            const sorted = [...portfolio].reverse().slice(0, 8);
+            let html = '';
+            sorted.forEach(entry => {
+                const plan = plans.find(p => p.id === entry.planId);
+                const planName = plan ? plan.label : 'सोलर पैक';
+                html += `
+                    <div class="portfolio-item">
+                        <span><i class="fas fa-solar-panel" style="color:#2f6b2f; width:20px;"></i> ${planName}</span>
+                        <span class="p-amount">₹${entry.investment.toLocaleString()}</span>
+                        <span class="date"><i class="far fa-clock"></i> ${entry.date}</span>
+                    </div>
+                `;
+            });
+            container.innerHTML = html;
+        }
+
+        // ---------- Init ----------
+        loadPortfolio();
+        renderProducts();
+        renderPortfolio();
+
+        // extra: click on QR placeholder
+        document.querySelector('.qr-placeholder')?.addEventListener('click', function() {
+            document.getElementById('paymentStatus').innerHTML = `<i class="fas fa-sync-alt"></i> QR कोड स्कैन करें · UPI: socialpower@upi`;
+        });
+
+        setTimeout(() => {
+            const status = document.getElementById('paymentStatus');
+            if (status) status.innerHTML = `<i class="fas fa-check-circle"></i> प्रोडक्ट पर क्लिक करें · निवेश करें`;
+        }, 200);
+    })();
+</script>
+</body>
+</html>
